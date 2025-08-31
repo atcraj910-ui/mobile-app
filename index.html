@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartToolKit - Working Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .app-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .search-box {
+            margin: 20px auto;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            padding-left: 45px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tool-icon {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.8rem;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .tool-content {
+            padding: 20px;
+        }
+        
+        .tool-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .tool-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .tool-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .tool-feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .featured-tools {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        /* Tool Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .modal-icon {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .tool-input, .tool-output {
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+            min-height: 100px;
+            border: 1px dashed #ddd;
+        }
+        
+        .voice-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .qrcode-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        #qrcode {
+            margin: 15px 0;
+        }
+        
+        .password-strength {
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            background: #eee;
+            overflow: hidden;
+        }
+        
+        .strength-meter {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .case-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .case-btn {
+            padding: 10px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .case-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .voice-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .app-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .case-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-toolbox"></i>
+                <span>SmartToolKit</span>
+            </div>
+            <div class="tagline">70+ Tools - All in one place</div>
+            <div class="app-info">
+                <div class="info-item">
+                    <i class="fas fa-database"></i>
+                    <span>Just 20 MB</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-wifi"></i>
+                    <span>Works Offline</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile CCTV</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search for tools...">
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Productivity</button>
+            <button class="category-btn">Calculators</button>
+            <button class="category-btn">Text Tools</button>
+            <button class="category-btn">Image Tools</button>
+            <button class="category-btn">Utilities</button>
+        </div>
+
+        <div class="featured-tools">
+            <h2 class="section-title"><i class="fas fa-star"></i> Most Popular Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card" data-tool="textcase">
+                    <div class="tool-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">Text Case Converter</h3>
+                        <p class="tool-desc">Convert text between different cases</p>
+                        <div class="tool-meta">
+                            <div class="tool-feature">
+                                <i class="fas fa-bolt"></i>
+                                <span>Instant conversion</span>
+                            </div>
+                            <div class="tool-feature">
+                                <i class="fas fa-copy"></i>
+                                <span>Copy to clipboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="qrcode">
+                    <div class="tool-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">QR Code Generator</h3>
+                        <p class="tool-desc">Create QR codes from text or URLs</p>
+                        <div class="tool-meta">
+                            <div class="tool-feature">
+                                <i class="fas fa-download"></i>
+                                <span>Download PNG</span>
+                            </div>
+                            <div class="tool-feature">
+                                <i class="fas fa-paint-brush"></i>
+                                <span>Customizable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="password">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">Password Generator</h3>
+                        <p class="tool-desc">Create strong, secure passwords</p>
+                        <div class="tool-meta">
+                            <div class="tool-feature">
+                                <i class="fas fa-lock"></i>
+                                <span>Highly secure</span>
+                            </div>
+                            <div class="tool-feature">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Customizable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="all-tools">
+            <h2 class="section-title"><i class="fas fa-toolbox"></i> All Tools</h2>
+            <div class="tools-grid">
+                <!-- Text Tools -->
+                <div class="tool-card" data-tool="textcase">
+                    <div class="tool-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">Text Case Converter</h3>
+                        <p class="tool-desc">Convert text between different cases</p>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="qrcode">
+                    <div class="tool-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">QR Code Generator</h3>
+                        <p class="tool-desc">Create QR codes from text or URLs</p>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-tool="password">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="tool-content">
+                        <h3 class="tool-title">Password Generator</h3>
+                        <p class="tool-desc">Create strong, secure passwords</p>
+                    </div>
+                </div>
+
+                <!-- More tools would be added here to reach 50 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool Modals -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h2 class="modal-title" id="modalTitle">Tool Name</h2>
+            </div>
+            
+            <div class="tool-input" id="toolInput">
+                <!-- Input fields will be added dynamically -->
+            </div>
+            
+            <div class="tool-output" id="toolOutput">
+                <!-- Output will be added dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>SmartToolKit &copy; 2023 - All rights reserved</p>
+            <p>70+ Tools in one app - Always up to date</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tool data with implementation details
+        const tools = {
+            textcase: {
+                title: "Text Case Converter",
+                icon: "fas fa-font",
+                description: "Convert text between different cases",
+                inputs: [
+                    { type: "textarea", id: "textInput", label: "Enter text to convert", placeholder: "Type or paste your text here", value: "Hello World! This is a sample text." }
+                ],
+                action: "Convert",
+                function: convertTextCase
+            },
+            qrcode: {
+                title: "QR Code Generator",
+                icon: "fas fa-qrcode",
+                description: "Create QR codes from text or URLs",
+                inputs: [
+                    { type: "text", id: "qrcodeText", label: "Text or URL", placeholder: "Enter text or URL to encode", value: "https://example.com" },
+                    { type: "number", id: "qrcodeSize", label: "QR Code Size (px)", value: 200, min: 100, max: 500 }
+                ],
+                action: "Generate QR Code",
+                function: generateQRCode
+            },
+            password: {
+                title: "Password Generator",
+                icon: "fas fa-key",
+                description: "Create strong, secure passwords",
+                inputs: [
+                    { type: "number", id: "passwordLength", label: "Password Length", value: 12, min: 6, max: 32 },
+                    { type: "checkbox", id: "uppercase", label: "Include Uppercase Letters", checked: true },
+                    { type: "checkbox", id: "numbers", label: "Include Numbers", checked: true },
+                    { type: "checkbox", id: "symbols", label: "Include Symbols", checked: true }
+                ],
+                action: "Generate Password",
+                function: generatePassword
+            }
+        };
+
+        // DOM Elements
+        const toolCards = document.querySelectorAll('.tool-card');
+        const modal = document.getElementById('toolModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalIcon = document.getElementById('modalIcon');
+        const toolInput = document.getElementById('toolInput');
+        const toolOutput = document.getElementById('toolOutput');
+        const closeModal = document.querySelector('.close-modal');
+        const searchInput = document.querySelector('.search-box input');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tool card clicks
+            toolCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    openToolModal(toolId);
+                });
+            });
+
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                toolCards.forEach(card => {
+                    const title = card.querySelector('.tool-title').textContent.toLowerCase();
+                    const description = card.querySelector('.tool-desc').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // Category filter
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // For demo purposes, we're not implementing full category filtering
+                    toolCards.forEach(card => card.style.display = 'block');
+                });
+            });
+        });
+
+        // Open tool modal
+        function openToolModal(toolId) {
+            const tool = tools[toolId];
+            if (!tool) return;
+
+            // Set modal title and icon
+            modalTitle.textContent = tool.title;
+            modalIcon.innerHTML = `<i class="${tool.icon}"></i>`;
+            
+            // Clear previous inputs and outputs
+            toolInput.innerHTML = '';
+            toolOutput.innerHTML = '';
+            
+            // Create input fields
+            tool.inputs.forEach(input => {
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'input-group';
+                
+                const label = document.createElement('label');
+                label.textContent = input.label;
+                label.htmlFor = input.id;
+                inputGroup.appendChild(label);
+                
+                let inputElement;
+                
+                switch(input.type) {
+                    case 'text':
+                    case 'number':
+                        inputElement = document.createElement('input');
+                        inputElement.type = input.type;
+                        inputElement.id = input.id;
+                        inputElement.placeholder = input.placeholder || '';
+                        if (input.value) inputElement.value = input.value;
+                        if (input.min) inputElement.min = input.min;
+                        if (input.max) inputElement.max = input.max;
+                        break;
+                    case 'textarea':
+                        inputElement = document.createElement('textarea');
+                        inputElement.id = input.id;
+                        inputElement.placeholder = input.placeholder || '';
+                        if (input.value) inputElement.value = input.value;
+                        break;
+                    case 'select':
+                        inputElement = document.createElement('select');
+                        inputElement.id = input.id;
+                        input.options.forEach(option => {
+                            const optionElement = document.createElement('option');
+                            optionElement.value = option;
+                            optionElement.textContent = option;
+                            inputElement.appendChild(optionElement);
+                        });
+                        break;
+                    case 'file':
+                        inputElement = document.createElement('input');
+                        inputElement.type = 'file';
+                        inputElement.id = input.id;
+                        if (input.accept) inputElement.accept = input.accept;
+                        if (input.multiple) inputElement.multiple = true;
+                        break;
+                    case 'checkbox':
+                        inputElement = document.createElement('input');
+                        inputElement.type = 'checkbox';
+                        inputElement.id = input.id;
+                        if (input.checked) inputElement.checked = true;
+                        
+                        const labelContainer = document.createElement('div');
+                        labelContainer.style.display = 'flex';
+                        labelContainer.style.alignItems = 'center';
+                        labelContainer.style.gap = '10px';
+                        
+                        labelContainer.appendChild(inputElement);
+                        labelContainer.appendChild(label);
+                        inputGroup.appendChild(labelContainer);
+                        break;
+                }
+                
+                if (input.type !== 'checkbox') {
+                    inputGroup.appendChild(inputElement);
+                }
+                
+                toolInput.appendChild(inputGroup);
+            });
+            
+            // Create action button
+            const actionButton = document.createElement('button');
+            actionButton.className = 'btn btn-primary';
+            actionButton.textContent = tool.action;
+            actionButton.addEventListener('click', function() {
+                tool.function(toolId);
+            });
+            
+            toolInput.appendChild(actionButton);
+            
+            // Show the modal
+            modal.style.display = 'block';
+            
+            // Initialize tool if needed
+            if (toolId === 'textcase') {
+                initializeTextCaseConverter();
+            }
+        }
+
+        // Text Case Converter Function
+        function convertTextCase() {
+            const textInput = document.getElementById('textInput');
+            const convertedText = textInput.value;
+            
+            // This function is called by the case buttons directly
+            // The actual conversion happens in the button click handlers
+        }
+        
+        function initializeTextCaseConverter() {
+            const textInput = document.getElementById('textInput');
+            
+            // Create case conversion buttons
+            const caseButtons = document.createElement('div');
+            caseButtons.className = 'case-buttons';
+            caseButtons.innerHTML = `
+                <button class="case-btn" data-case="upper">UPPERCASE</button>
+                <button class="case-btn" data-case="lower">lowercase</button>
+                <button class="case-btn" data-case="title">Title Case</button>
+                <button class="case-btn" data-case="sentence">Sentence case</button>
+                <button class="case-btn" data-case="camel">camelCase</button>
+                <button class="case-btn" data-case="pascal">PascalCase</button>
+                <button class="case-btn" data-case="snake">snake_case</button>
+                <button class="case-btn" data-case="kebab">kebab-case</button>
+            `;
+            
+            toolInput.appendChild(caseButtons);
+            
+            // Add output area
+            const outputArea = document.createElement('div');
+            outputArea.className = 'result-box';
+            outputArea.id = 'caseOutput';
+            outputArea.innerHTML = '<p class="text-muted">Converted text will appear here</p>';
+            toolOutput.appendChild(outputArea);
+            
+            // Add copy button
+            const copyButton = document.createElement('button');
+            copyButton.className = 'btn btn-success';
+            copyButton.innerHTML = '<i class="fas fa-copy"></i> Copy to Clipboard';
+            copyButton.addEventListener('click', copyCaseText);
+            toolOutput.appendChild(copyButton);
+            
+            // Add event listeners to case buttons
+            const buttons = caseButtons.querySelectorAll('.case-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const caseType = this.getAttribute('data-case');
+                    convertCase(caseType);
+                });
+            });
+            
+            // Convert on initial input
+            if (textInput.value) {
+                convertCase('upper');
+            }
+            
+            // Also convert when text changes
+            textInput.addEventListener('input', function() {
+                if (this.value) {
+                    convertCase('upper');
+                } else {
+                    document.getElementById('caseOutput').innerHTML = '<p class="text-muted">Converted text will appear here</p>';
+                }
+            });
+        }
+        
+        function convertCase(caseType) {
+            const textInput = document.getElementById('textInput');
+            const outputArea = document.getElementById('caseOutput');
+            let convertedText = textInput.value;
+            
+            switch(caseType) {
+                case 'upper':
+                    convertedText = convertedText.toUpperCase();
+                    break;
+                case 'lower':
+                    convertedText = convertedText.toLowerCase();
+                    break;
+                case 'title':
+                    convertedText = convertedText.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+                    break;
+                case 'sentence':
+                    convertedText = convertedText.toLowerCase().replace(/(^\s*|[.!?]\s+)(\w)/g, (match, p1, p2) => p1 + p2.toUpperCase());
+                    break;
+                case 'camel':
+                    convertedText = convertedText.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase());
+                    convertedText = convertedText.charAt(0).toLowerCase() + convertedText.slice(1);
+                    break;
+                case 'pascal':
+                    convertedText = convertedText.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase());
+                    convertedText = convertedText.charAt(0).toUpperCase() + convertedText.slice(1);
+                    break;
+                case 'snake':
+                    convertedText = convertedText.toLowerCase().replace(/\s+/g, '_');
+                    break;
+                case 'kebab':
+                    convertedText = convertedText.toLowerCase().replace(/\s+/g, '-');
+                    break;
+            }
+            
+            outputArea.textContent = convertedText;
+        }
+        
+        function copyCaseText() {
+            const outputArea = document.getElementById('caseOutput');
+            navigator.clipboard.writeText(outputArea.textContent).then(() => {
+                alert('Text copied to clipboard!');
+            });
+        }
+
+        // QR Code Generator Function
+        function generateQRCode() {
+            const text = document.getElementById('qrcodeText').value;
+            const size = document.getElementById('qrcodeSize').value;
+            
+            if (!text) {
+                alert('Please enter some text or URL to generate QR code');
+                return;
+            }
+            
+            // Clear previous output
+            toolOutput.innerHTML = '';
+            
+            // Create QR code container
+            const qrContainer = document.createElement('div');
+            qrContainer.className = 'qrcode-container';
+            
+            const canvas = document.createElement('canvas');
+            canvas.id = 'qrcode';
+            qrContainer.appendChild(canvas);
+            
+            // Generate QR code
+            QRCode.toCanvas(canvas, text, {
+                width: size,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error(error);
+                    alert('Error generating QR code: ' + error.message);
+                    return;
+                }
+                
+                // Create download button
+                const downloadBtn = document.createElement('a');
+                downloadBtn.className = 'btn btn-primary';
+                downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download QR Code';
+                downloadBtn.addEventListener('click', function() {
+                    downloadQRCode(canvas);
+                });
+                
+                qrContainer.appendChild(downloadBtn);
+            });
+            
+            toolOutput.appendChild(qrContainer);
+        }
+        
+        function downloadQRCode(canvas) {
+            const link = document.createElement('a');
+            link.download = 'qrcode.png';
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Password Generator Function
+        function generatePassword() {
+            const length = document.getElementById('passwordLength').value;
+            const uppercase = document.getElementById('uppercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+            
+            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let allowedChars = lowercaseChars;
+            if (uppercase) allowedChars += uppercaseChars;
+            if (numbers) allowedChars += numberChars;
+            if (symbols) allowedChars += symbolChars;
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * allowedChars.length);
+                password += allowedChars[randomIndex];
+            }
+            
+            // Calculate password strength
+            let strength = 0;
+            if (length >= 8) strength++;
+            if (length >= 12) strength++;
+            if (uppercase) strength++;
+            if (numbers) strength++;
+            if (symbols) strength++;
+            
+            // Clear previous output
+            toolOutput.innerHTML = '';
+            
+            // Create password display
+            const passwordDisplay = document.createElement('div');
+            passwordDisplay.className = 'result-box';
+            passwordDisplay.innerHTML = `
+                <h3>Generated Password</h3>
+                <p style="font-family: monospace; font-size: 1.4rem; word-break: break-all; text-align: center; margin: 15px 0;">${password}</p>
+                <div class="password-strength">
+                    <div class="strength-meter" id="strengthMeter"></div>
+                </div>
+                <p style="margin-top: 10px;">Password strength: <span id="strengthText">${getStrengthText(strength)}</span></p>
+            `;
+            
+            // Style strength meter
+            const strengthMeter = passwordDisplay.querySelector('#strengthMeter');
+            const strengthText = passwordDisplay.querySelector('#strengthText');
+            
+            if (strength <= 2) {
+                strengthMeter.style.background = '#f94144';
+                strengthMeter.style.width = '33%';
+                strengthText.style.color = '#f94144';
+            } else if (strength <= 4) {
+                strengthMeter.style.background = '#f9c74f';
+                strengthMeter.style.width = '66%';
+                strengthText.style.color = '#f9c74f';
+            } else {
+                strengthMeter.style.background = '#4cc9f0';
+                strengthMeter.style.width = '100%';
+                strengthText.style.color = '#4cc9f0';
+            }
+            
+            toolOutput.appendChild(passwordDisplay);
+            
+            // Create action buttons
+            const buttonGroup = document.createElement('div');
+            buttonGroup.style.display = 'flex';
+            buttonGroup.style.gap = '10px';
+            buttonGroup.style.marginTop = '15px';
+            
+            const copyButton = document.createElement('button');
+            copyButton.className = 'btn btn-success';
+            copyButton.innerHTML = '<i class="fas fa-copy"></i> Copy Password';
+            copyButton.addEventListener('click', function() {
+                navigator.clipboard.writeText(password).then(() => {
+                    alert('Password copied to clipboard!');
+                });
+            });
+            
+            const regenerateButton = document.createElement('button');
+            regenerateButton.className = 'btn btn-primary';
+            regenerateButton.innerHTML = '<i class="fas fa-sync-alt"></i> Regenerate';
+            regenerateButton.addEventListener('click', function() {
+                generatePassword();
+            });
+            
+            buttonGroup.appendChild(copyButton);
+            buttonGroup.appendChild(regenerateButton);
+            toolOutput.appendChild(buttonGroup);
+        }
+        
+        function getStrengthText(strength) {
+            if (strength <= 2) return 'Weak';
+            if (strength <= 4) return 'Medium';
+            return 'Strong';
+        }
+
+        // Utility Functions
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
